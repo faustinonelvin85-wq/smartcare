@@ -24,6 +24,7 @@ rem --- bundled Java ---
 if not exist "vendor\jre17\bin\java.exe" (
     echo [ERROR] vendor\jre17\bin\java.exe not found.
     echo [ERROR] vendor\jre17\bin\java.exe not found.>> "%LOG%"
+    echo         The download is incomplete. Extract the ZIP again and keep all folders.
     goto END_FAIL
 )
 echo [OK] Bundled Java 17 found.
@@ -32,6 +33,7 @@ rem --- JAR ---
 if not exist "target\smartcare-rhu-1.0-SNAPSHOT.jar" (
     echo [ERROR] target\smartcare-rhu-1.0-SNAPSHOT.jar not found.
     echo [ERROR] JAR not found.>> "%LOG%"
+    echo         The download is incomplete. Extract the ZIP again and keep all folders.
     goto END_FAIL
 )
 echo [OK] SmartCare JAR found.
@@ -43,16 +45,17 @@ sc query MySQL80 >nul 2>&1
 if errorlevel 1 (
     echo.
     echo [WARNING] MySQL80 service NOT FOUND on this PC.
-    echo         MySQL Server is not installed yet, or install did not finish.
-    echo         The application will still run, but without database functionality.
+    echo         Install MySQL Server 8.0 first: https://dev.mysql.com/downloads/installer/
+    echo         MySQL Workbench alone is NOT enough - you need the Server.
+    echo         The app will still start, but it cannot save data without MySQL.
     echo [WARNING] MySQL80 service not found.>> "%LOG%"
 ) else (
     echo [OK] MySQL80 service exists. Trying to start it...
     net start MySQL80 >> "%LOG%" 2>&1
     if errorlevel 1 (
         echo [WARNING] Could not start MySQL80 from here ^(needs Administrator^).
-        echo           If the app says "MySQL not running", open services.msc,
-        echo           find MySQL80, right-click -^> Start. Then run this again.
+        echo           Open services.msc, find MySQL80, right-click -^> Start,
+        echo           then run START_HERE.bat again.
         echo [WARNING] net start MySQL80 failed.>> "%LOG%"
     ) else (
         echo [OK] MySQL80 started.
@@ -63,8 +66,31 @@ rem --- db properties ---
 if not exist "smartcare-db.properties" (
     if exist "smartcare-db.properties.example" (
         copy /Y "smartcare-db.properties.example" "smartcare-db.properties" >nul
-        echo [INFO] Created smartcare-db.properties from .example - check user/password inside it.
+        echo.
+        echo ==========================================================
+        echo   FIRST RUN: set your MySQL username and password.
+        echo.
+        echo   Notepad will now open smartcare-db.properties.
+        echo   Change these two lines and save with Ctrl+S:
+        echo       db.user=root
+        echo       db.password=YOUR_MYSQL_PASSWORD
+        echo.
+        echo   Close Notepad, then press any key here to continue.
+        echo ==========================================================
+        echo.
+        start "" notepad "smartcare-db.properties"
+        pause
     )
+)
+
+findstr /C:"CHANGE_ME" "smartcare-db.properties" >nul 2>&1
+if not errorlevel 1 (
+    echo.
+    echo [WARNING] smartcare-db.properties still contains CHANGE_ME.
+    echo           Edit db.user and db.password to match your MySQL account,
+    echo           save the file, then press any key to continue.
+    start "" notepad "smartcare-db.properties"
+    pause
 )
 
 echo.
@@ -99,6 +125,7 @@ echo ==========================================
 echo   FAILED - window stays open on purpose.
 echo   Screenshot this window OR open
 echo   smartcare-log.txt and send its contents.
+echo   Full setup guide: docs\MYSQL_SETUP_GUIDE.md
 echo ==========================================
 pause
 exit /b 1

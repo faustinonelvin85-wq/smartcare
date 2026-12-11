@@ -1,0 +1,6 @@
+# Windows launcher scripts are stored with CRLF line endings in the repository
+# itself, so the ZIP downloaded from GitHub runs directly on Windows.
+# (-text disables Git's end-of-line conversion so the CRLF bytes are preserved.)
+*.bat -text
+*.cmd -text
+*.ps1 -text

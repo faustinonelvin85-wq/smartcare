@@ -1,25 +1,37 @@
 SMART CARE V1.0 - WINDOWS QUICK START (MySQL 8.0 edition)
+=========================================================
 
-Full instructions: docs\MYSQL_SETUP_GUIDE.md
+This is a READY-TO-RUN bundle: Java 17 is included in vendor\jre17.
+You only need MySQL Server 8.0 installed and running.
 
-1. Install MySQL Server 8.0 + MySQL Workbench (MySQL Installer). Make sure the Windows service
-   MySQL80 is RUNNING (Win+R -> services.msc -> MySQL80 -> Start). Workbench alone is not enough.
-2. In MySQL Workbench: File -> Open SQL Script -> database\smartcare_db.sql -> Execute (lightning icon).
-3. Optional but recommended: edit the password in database\create_app_user.sql and execute it.
-4. Copy smartcare-db.properties.example to smartcare-db.properties (next to pom.xml) and set
-   db.user and db.password. Never share this file.
-5. Install JDK 17 or newer and Apache NetBeans. File -> Open Project -> this folder.
-6. Right-click the project -> Build with Dependencies (internet needed once: downloads the MySQL driver).
-7. Run Project (F6).
-8. Sign in as Admin: admin / admin123. You MUST choose a new password at the first sign-in.
-   The patient kiosk account patient / patient123 also asks for a new password the first time.
+1. Extract the ZIP completely to a normal folder (for example C:\SmartCare).
+   If Windows shows an "Unblock" checkbox on the ZIP properties, tick it before extracting.
+2. Install MySQL Server 8.0 (MySQL Installer) and make sure the Windows service
+   "MySQL80" is RUNNING (Win+R -> services.msc -> MySQL80 -> Start).
+   Workbench alone is not enough; you need the Server.
+3. Double-click START_HERE.bat.
+   On the first run it creates smartcare-db.properties and opens Notepad:
+   set db.user and db.password to your MySQL account, save, and close Notepad.
+4. The login window opens. Sign in:
+     admin / admin123      (you MUST choose a new password at first sign-in)
+     patient / patient123  (patient kiosk, also asks for a new password)
+5. Optional: double-click LOAD_DEMO_DATA.bat to load 500 fictional patients.
+   If the mysql command-line client is missing, run database\seed_demo_500.sql
+   in MySQL Workbench instead.
 
-Have an old smartcare-data.bin? Put it next to pom.xml before step 7. It is imported into MySQL once;
-the original file is kept unchanged. See docs\DATABASE_MIGRATION_GUIDE.md.
+Full guide: docs\MYSQL_SETUP_GUIDE.md
 
-Optional terminal run (Maven installed):
+Troubleshooting:
+- SmartScreen "Windows protected your PC" -> More info -> Run anyway.
+- "vendor\jre17\bin\java.exe not found" -> ZIP was not fully extracted; extract all.
+- "MySQL80 service NOT FOUND" -> install MySQL Server, then start the service.
+- "Access denied" -> edit db.user / db.password in smartcare-db.properties.
+- "Public Key Retrieval is not allowed" -> add &allowPublicKeyRetrieval=true to db.params.
+- Anything else -> read smartcare-log.txt and the dialog shown by the application.
+
+Developers (not needed to run the bundle):
   mvn clean package
-  java -jar target\smartcare-rhu-1.0-SNAPSHOT.jar      (keep target\lib next to the jar)
+  java -jar target\smartcare-rhu-1.0-SNAPSHOT.jar    (keep target\lib next to the jar)
+  or open the folder in Apache NetBeans and press F6.
 
-If the app says MySQL is not running / password rejected / database missing, the dialog tells you
-what to fix; press Retry afterwards. Use fictional test data only.
+Use fictional test data only.
