@@ -4,3 +4,7 @@
 *.bat -text
 *.cmd -text
 *.ps1 -text
+
+# macOS/Linux shell launchers must keep LF line endings.
+*.command text eol=lf
+*.sh text eol=lf

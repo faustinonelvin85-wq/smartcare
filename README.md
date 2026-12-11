@@ -4,7 +4,9 @@
 
 ![Admin dashboard](docs/screenshots/03-admin-dashboard.png)
 
-This repository is a **ready-to-run bundle**: it already contains the compiled application (`target/`) and a bundled **Java 17 runtime** (`vendor/jre17`), so the people who download it **do not need to install Java, Maven or NetBeans**. The only thing they must install is **MySQL Server 8.0**.
+This repository is a **ready-to-run bundle**: it already contains the compiled application (`target/`) and a bundled **Java 17 runtime** (`vendor/jre17`), so on Windows the people who download it **do not need to install Java, Maven or NetBeans**. The only thing they must install is **MySQL Server 8.0**.
+
+> **Platform support:** the bundled runtime (`vendor/jre17`) is **Windows-only**. On **macOS** (including MacBook Air, Intel or Apple Silicon) and Linux, the same prebuilt JAR runs with the computer's own **JDK 17+** — see [macOS / Linux instructions](#macos-and-linux-including-macbook-air).
 
 ---
 
@@ -82,6 +84,50 @@ Optional: double-click **`LOAD_DEMO_DATA.bat`** to load 500 fictional patients a
 
 ---
 
+## macOS and Linux (including MacBook Air)
+
+The Windows launchers and the bundled Windows JRE **do not run on macOS/Linux**. The application
+itself is cross-platform Java, so use the prebuilt JAR with a **JDK 17 or newer** installed on the Mac.
+
+### macOS quick start
+
+1. Install **JDK 17** and **MySQL Server 8** with Homebrew:
+   ```bash
+   brew install --cask temurin@17
+   brew install mysql
+   brew services start mysql
+   ```
+   (Or install the JDK from [Adoptium](https://adoptium.net/temurin/releases/?version=17).)
+2. Download the ZIP, extract it, and open **Terminal** in the extracted folder.
+3. Make the launcher executable once (the ZIP normally keeps this, but just in case):
+   ```bash
+   chmod +x START_HERE_MAC.command
+   ```
+4. Double-click **`START_HERE_MAC.command`** (or run `./START_HERE_MAC.command` from Terminal).
+   On the first run it creates `smartcare-db.properties` in **TextEdit**:
+   set `db.user` / `db.password` to your MySQL account, save with `Cmd+S`, then press Enter in Terminal.
+5. Sign in with `admin` / `admin123` and change the password.
+
+> Apple Silicon (M1/M2/M3/M4) is supported — Java bytecode is architecture-independent, and FlatLaf
+> and the MySQL driver are pure Java.
+>
+> If macOS blocks the script, right-click it → **Open**, or run `xattr -d com.apple.quarantine START_HERE_MAC.command`.
+
+### Linux quick start
+
+Install a JDK 17 and MySQL 8 (`sudo apt install openjdk-17-jdk mysql-server` on Debian/Ubuntu),
+create `smartcare-db.properties` from the example, then:
+
+```bash
+cd smartcare-main
+java -jar target/smartcare-rhu-1.0-SNAPSHOT.jar
+```
+
+The JAR loads its schema from inside the package and creates the database/tables when the MySQL
+account is allowed to. Everything else (login, demo data, troubleshooting) is the same as Windows.
+
+---
+
 ## Troubleshooting
 
 | Symptom | Fix |
@@ -102,8 +148,9 @@ wrong password or a stopped MySQL service can be fixed and retried without resta
 ## What is in this repository
 
 ```
-START_HERE.bat                 <-- double-click this to run
-RUN_SMARTCARE.bat              alternative launcher
+START_HERE.bat                 <-- double-click this to run (Windows)
+START_HERE_MAC.command         <-- double-click this to run (macOS)
+RUN_SMARTCARE.bat              alternative launcher (Windows)
 LOAD_DEMO_DATA.bat             optional: load 500 demo patients
 SETUP_AND_RUN.ps1              PowerShell launcher (same checks)
 smartcare-db.properties.example  copy/template for the DB settings
