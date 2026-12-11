@@ -1,0 +1,23 @@
+# Maven build output
+# Ignore build junk, but keep the prebuilt runnable jar + libraries for the ready-to-run bundle.
+/target/*
+!/target/smartcare-rhu-1.0-SNAPSHOT.jar
+!/target/lib/
+!/target/lib/**
+
+# Local database credentials (never commit or share)
+/smartcare-db.properties
+
+# Legacy V1.0 data file, its backups and migration logs (patient data - never commit or share)
+/smartcare-data.bin
+/smartcare-data.bin.bak
+/smartcare-data.bin.tmp
+/smartcare-data.bin.pre-mysql-*.bak
+/logs/
+
+# IDE / OS files
+/nbproject/private/
+/.idea/
+*.iml
+.DS_Store
+Thumbs.db

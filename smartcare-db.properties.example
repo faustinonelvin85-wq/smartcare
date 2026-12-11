@@ -1,0 +1,32 @@
+# ---------------------------------------------------------------------------
+# Smart Care V1.0 - MySQL connection settings (EXAMPLE - contains no real password)
+#
+# 1. Copy this file to   smartcare-db.properties   in the same folder
+#    (the project folder, which is the working directory when you click Run in NetBeans).
+#    Alternative location: %USERPROFILE%\.smartcare\smartcare-db.properties
+# 2. Fill in db.user and db.password.
+# 3. Never commit or share smartcare-db.properties (it is listed in .gitignore).
+#
+# Every value can also be given as an environment variable (SMARTCARE_DB_HOST, SMARTCARE_DB_PORT,
+# SMARTCARE_DB_NAME, SMARTCARE_DB_USER, SMARTCARE_DB_PASSWORD, SMARTCARE_DB_PARAMS) or a Java
+# system property (-Dsmartcare.db.user=...), which override this file.
+# ---------------------------------------------------------------------------
+
+# MySQL Server (not MySQL Workbench) host and port
+db.host=localhost
+db.port=3306
+
+# Database (schema) created by database/smartcare_db.sql
+db.name=smartcare_db
+
+# The MySQL account the application signs in with.
+# Recommended: a dedicated account such as smartcare_app (see docs/MYSQL_SETUP_GUIDE.md, step 5).
+db.user=smartcare_app
+db.password=CHANGE_ME
+
+# Create the database automatically when it does not exist (needs the CREATE privilege).
+db.autoCreateDatabase=true
+
+# Extra JDBC URL parameters. If you see "Public Key Retrieval is not allowed", add
+# &allowPublicKeyRetrieval=true at the end of this line.
+db.params=connectTimeout=5000&socketTimeout=60000&characterEncoding=UTF-8&sslMode=PREFERRED
